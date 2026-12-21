@@ -1,15 +1,21 @@
 const overviewVideo = document.querySelector('#overview-video');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 overviewVideo.addEventListener('loadedmetadata', () => {
   document.querySelector('#overview-placeholder').hidden = true;
   document.querySelector('#overview-caption').hidden = true;
   overviewVideo.hidden = false;
+
+  if (!reducedMotion.matches) {
+    overviewVideo.play().catch(() => {
+      // The native controls remain available if the browser blocks autoplay.
+    });
+  }
 }, { once: true });
 
 overviewVideo.preload = 'metadata';
 overviewVideo.src = 'assets/overview.mp4';
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const playbackThreshold = 0.65;
 const resultObserver = 'IntersectionObserver' in window
   ? new IntersectionObserver(entries => {
