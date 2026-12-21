@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A calibrated uncertainty model for semi-dense image matching and a posterior-weighted geometric refit for homography estimation and visual localization.">
+  <meta name="theme-color" content="#faf9fd">
+  <title>Semi-Dense Matching Uncertainty Is Not Just Local Confidence</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>CoRe</a>
+      <nav aria-label="Page sections">
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="paper-title">
+      <div class="shell">
+        <p class="venue"><span aria-hidden="true"></span>WACV 2027</p>
+        <h1 id="paper-title">Semi-Dense Matching Uncertainty <span>Is Not Just Local Confidence</span></h1>
+
+        <ul class="authors" aria-label="Authors">
+          <li>Khoa Hoang<sup>1,2</sup></li>
+          <li>Hoang-Tuan Nguyen<sup>2,3</sup></li>
+          <li>Huong Ninh<sup>1,2</sup></li>
+          <li>Hai Tran<sup>2</sup></li>
+          <li>Long Q. Tran<sup>1</sup></li>
+        </ul>
+
+        <ul class="affiliations" aria-label="Affiliations">
+          <li><sup>1</sup> University of Engineering and Technology, Vietnam National University</li>
+          <li><sup>2</sup> Optoelectronics Center, Viettel Aerospace Institute, Viettel Group</li>
+          <li><sup>3</sup> National Yang Ming Chiao Tung University</li>
+        </ul>
+
+        <div class="paper-links">
+          <a class="button button-primary" href="assets/3286_Semi_Dense_Matching_Uncertainty.pdf">
+            <span class="document-icon" aria-hidden="true"></span>Paper
+          </a>
+          <a class="button button-secondary" href="https://arxiv.org/abs/2608.08685">
+            arXiv<span class="external-icon" aria-hidden="true">↗</span>
+          </a>
+          <a class="button button-secondary" href="https://github.com/khoavpt/Probabilistic-matching">
+            <span class="code-icon" aria-hidden="true">&lt;/&gt;</span>Code<span class="external-icon" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell overview" id="overview" aria-label="Overview">
+      <!-- Add assets/overview.mp4 to replace this placeholder automatically. -->
+      <figure class="overview-figure">
+        <div class="overview-media">
+          <div class="overview-placeholder" id="overview-placeholder">
+            <img src="assets/web/overview-cover.webp" alt="EfficientLoFTR correspondences between two views of the Brandenburg Gate" width="879" height="317">
+            <div class="overview-label">
+              <span class="overview-icon" aria-hidden="true"><span class="play-icon"></span></span>
+              <h2>Overview video</h2>
+              <p>Coming soon</p>
+            </div>
+          </div>
+          <video id="overview-video" controls playsinline preload="none" poster="assets/web/overview-cover.webp" aria-label="Paper overview video" hidden></video>
+        </div>
+        <figcaption id="overview-caption">EfficientLoFTR matches on a MegaDepth image pair.</figcaption>
+      </figure>
+    </section>
+
+    <section class="shell reading-section" id="abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <p>Coarse-to-fine image matchers can estimate how accurately a match was refined within a local window, even when the coarse stage picked the wrong window. We model both sources of error with a two-component Laplace mixture and calibrate it using nine parameters while keeping the matcher frozen. Coarse-Success Posterior Refit (CoRe) uses the posterior probability of coarse-assignment success to weight correspondences in a single geometric refit. It improves homography estimation and visual localization across pretrained matchers and robust estimators with modest runtime overhead.</p>
+    </section>
+
+    <section class="method-section" id="method" aria-labelledby="method-title">
+      <div class="shell method-layout">
+        <div class="method-copy">
+          <h2 id="method-title">Method</h2>
+          <dl>
+            <dt>Calibrate matching uncertainty</dt>
+            <dd>A two-component Laplace mixture captures local refinement noise and the broader tail of coarse-assignment failures.</dd>
+            <dt>Refit geometry with CoRe</dt>
+            <dd>A final weighted refit uses coarse-success posteriors to retain reliable matches and downweight likely failures.</dd>
+          </dl>
+        </div>
+        <figure class="method-figure">
+          <img src="assets/web/method.webp" alt="The coarse and fine matching stages supply cues to the uncertainty model. CoRe refits the initial geometry using weights from that model." loading="lazy" width="1440" height="1236">
+        </figure>
+      </div>
+    </section>
+
+    <section class="shell results-section" id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Results</h2>
+
+      <div class="results-grid">
+        <article class="result">
+          <div class="result-heading">
+            <h3 id="result-01">Likelihood and calibration</h3>
+            <button class="play-button" type="button" aria-label="Play likelihood and calibration clip" hidden><span class="play-icon" aria-hidden="true"></span></button>
+          </div>
+          <div class="chart">
+            <div class="chart-labels"><span>Mean per-axis NLL ↓</span><span>Calibration error × 10³ ↓</span></div>
+            <video controls muted playsinline preload="none" poster="assets/web/result-01.webp" width="1716" height="316" aria-labelledby="result-01" aria-describedby="result-caption-01">
+              <source src="assets/01_uncertainty_NLL_CE.mp4" type="video/mp4">
+              <a href="assets/01_uncertainty_NLL_CE.mp4">Download clip</a>
+            </video>
+          </div>
+          <p id="result-caption-01">The calibrated mixture achieves the lowest negative log-likelihood and calibration error.</p>
+        </article>
+
+        <article class="result">
+          <div class="result-heading">
+            <h3 id="result-02">Uncertainty ranking</h3>
+            <button class="play-button" type="button" aria-label="Play uncertainty ranking clip" hidden><span class="play-icon" aria-hidden="true"></span></button>
+          </div>
+          <div class="chart">
+            <div class="chart-labels"><span>AUSE ↓</span><span>Spearman correlation ↑</span></div>
+            <video controls muted playsinline preload="none" poster="assets/web/result-02.webp" width="1716" height="316" aria-labelledby="result-02" aria-describedby="result-caption-02">
+              <source src="assets/02_uncertainty_AUSE_Spearman.mp4" type="video/mp4">
+              <a href="assets/02_uncertainty_AUSE_Spearman.mp4">Download clip</a>
+            </video>
+          </div>
+          <p id="result-caption-02">Calibration improves AUSE and preserves similar Spearman correlation.</p>
+        </article>
+
+        <article class="result">
+          <div class="result-heading">
+            <h3 id="result-03">Homography estimation</h3>
+            <button class="play-button" type="button" aria-label="Play homography estimation clip" hidden><span class="play-icon" aria-hidden="true"></span></button>
+          </div>
+          <div class="chart">
+            <div class="chart-labels"><span>HPatches · AUC@5px</span><span>MTV · AUC@50px</span></div>
+            <video controls muted playsinline preload="none" poster="assets/web/result-03.webp" width="1726" height="610" aria-labelledby="result-03" aria-describedby="result-caption-03">
+              <source src="assets/03_CoRe_Homography.mp4" type="video/mp4">
+              <a href="assets/03_CoRe_Homography.mp4">Download clip</a>
+            </video>
+          </div>
+          <p id="result-caption-03">CoRe improves homography AUC across all six matchers on HPatches and MTV.</p>
+        </article>
+
+        <article class="result">
+          <div class="result-heading">
+            <h3 id="result-04">Visual localization</h3>
+            <button class="play-button" type="button" aria-label="Play visual localization clip" hidden><span class="play-icon" aria-hidden="true"></span></button>
+          </div>
+          <div class="chart">
+            <div class="chart-labels"><span>Aachen · Day</span><span>Aachen · Night</span></div>
+            <video controls muted playsinline preload="none" poster="assets/web/result-04.webp" width="1726" height="610" aria-labelledby="result-04" aria-describedby="result-caption-04">
+              <source src="assets/04_CoRe_Aachen.mp4" type="video/mp4">
+              <a href="assets/04_CoRe_Aachen.mp4">Download clip</a>
+            </video>
+          </div>
+          <p id="result-caption-04">All six matchers localize more nighttime queries with CoRe at 0.5 m / 5°.</p>
+        </article>
+
+        <article class="result">
+          <div class="result-heading">
+            <h3 id="result-05">Robust estimators</h3>
+            <button class="play-button" type="button" aria-label="Play robust estimators clip" hidden><span class="play-icon" aria-hidden="true"></span></button>
+          </div>
+          <div class="chart">
+            <div class="chart-labels"><span>HPatches · AUC@3px gain</span></div>
+            <video controls muted playsinline preload="none" poster="assets/web/result-05.webp" width="1580" height="600" aria-labelledby="result-05" aria-describedby="result-caption-05">
+              <source src="assets/05_CoRe_Robust_Estimators.mp4" type="video/mp4">
+              <a href="assets/05_CoRe_Robust_Estimators.mp4">Download clip</a>
+            </video>
+          </div>
+          <p id="result-caption-05">CoRe improves homography AUC at 3–10 px across all five tested robust estimators.</p>
+        </article>
+
+        <article class="result">
+          <div class="result-heading">
+            <h3 id="result-06">Refit weighting</h3>
+            <button class="play-button" type="button" aria-label="Play refit weighting clip" hidden><span class="play-icon" aria-hidden="true"></span></button>
+          </div>
+          <div class="chart">
+            <div class="chart-labels"><span>HPatches · AUC@5px</span></div>
+            <video controls muted playsinline preload="none" poster="assets/web/result-06.webp" width="1670" height="640" aria-labelledby="result-06" aria-describedby="result-caption-06">
+              <source src="assets/06_CoRe_Weighting_Ablation.mp4" type="video/mp4">
+              <a href="assets/06_CoRe_Weighting_Ablation.mp4">Download clip</a>
+            </video>
+          </div>
+          <p id="result-caption-06">CoRe achieves the highest AUC of the tested weighting strategies at 3 px and above.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell reading-section citation" id="citation" aria-labelledby="citation-title">
+      <div class="citation-heading">
+        <h2 id="citation-title">Citation</h2>
+        <button type="button" class="button button-secondary copy-button" hidden>Copy BibTeX</button>
+      </div>
+      <pre tabindex="0"><code id="bibtex">@misc{hoang2026semidensematchinguncertaintyjust,
+  title         = {Semi-Dense Matching Uncertainty Is Not Just Local Confidence},
+  author        = {Khoa Hoang and Hoang-Tuan Nguyen and Huong Ninh and
+                   Hai Tran and Long Q. Tran},
+  year          = {2026},
+  eprint        = {2608.08685},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2608.08685}
+}</code></pre>
+      <p id="copy-status" class="sr-only" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>CoRe · WACV 2027</span>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
